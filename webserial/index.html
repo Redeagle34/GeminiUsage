@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GeminiUsage Web Serial Controller</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <h1>GeminiUsage Controller</h1>
+    <p class="subtitle">Control mood, gaze, text, and servos from your browser using Web Serial.</p>
+
+    <section class="card connection">
+      <h2>Connection</h2>
+      <div class="row">
+        <label for="baudRate">Baud</label>
+        <input id="baudRate" type="number" value="115200" min="300" step="300" />
+        <button id="connectBtn">Connect</button>
+        <button id="disconnectBtn" disabled>Disconnect</button>
+      </div>
+      <p id="status">Status: Disconnected</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h2>Mood</h2>
+        <div class="btn-grid">
+          <button data-cmd="mood happy">Happy</button>
+          <button data-cmd="mood sad">Sad</button>
+          <button data-cmd="mood surprised">Surprised</button>
+          <button data-cmd="mood wink">Wink</button>
+          <button data-cmd="mood neutral">Neutral</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Look</h2>
+        <div class="btn-grid">
+          <button data-cmd="look left">Left</button>
+          <button data-cmd="look right">Right</button>
+          <button data-cmd="look up">Up</button>
+          <button data-cmd="look down">Down</button>
+          <button data-cmd="look center">Center</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Servos</h2>
+        <div class="control">
+          <label for="yawRange">Yaw (servo1): <span id="yawValue">90</span></label>
+          <input id="yawRange" type="range" min="0" max="180" value="90" />
+          <button id="sendYaw">Send Yaw</button>
+        </div>
+        <div class="control">
+          <label for="pitchRange">Pitch (servo2): <span id="pitchValue">90</span></label>
+          <input id="pitchRange" type="range" min="0" max="180" value="90" />
+          <button id="sendPitch">Send Pitch</button>
+        </div>
+      </article>
+
+      <article class="card">
+        <h2>Display Text</h2>
+        <div class="row">
+          <input id="textInput" type="text" maxlength="64" placeholder="Type message" />
+          <button id="sendText">Send</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="card">
+      <h2>Manual Command</h2>
+      <div class="row">
+        <input id="manualInput" type="text" placeholder="e.g. mood happy" />
+        <button id="sendManual">Send</button>
+      </div>
+      <pre id="log" class="log"></pre>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
